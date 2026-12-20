@@ -1,0 +1,17 @@
+{
+  "budget": 25000,
+  "w_max": 0.15,
+  "cost_bps": 10.0,
+  "items": [
+    {"symbol": "AMZN", "price": 1850.0, "target_weight": 0.10, "current_shares": 1},
+    {"symbol": "GOOGL", "price": 1320.0, "target_weight": 0.10, "current_shares": 1},
+    {"symbol": "BLK", "price": 495.0, "target_weight": 0.10, "current_shares": 4},
+    {"symbol": "LMT", "price": 390.0, "target_weight": 0.10, "current_shares": 5},
+    {"symbol": "MA", "price": 298.0, "target_weight": 0.10, "current_shares": 7},
+    {"symbol": "AAPL", "price": 285.0, "target_weight": 0.10, "current_shares": 8},
+    {"symbol": "AVGO", "price": 270.0, "target_weight": 0.10, "current_shares": 8},
+    {"symbol": "MSFT", "price": 158.0, "target_weight": 0.10, "current_shares": 14},
+    {"symbol": "PEP", "price": 137.0, "target_weight": 0.10, "current_shares": 15, "halted": false},
+    {"symbol": "KO", "price": 55.0, "target_weight": 0.10, "current_shares": 40}
+  ]
+}

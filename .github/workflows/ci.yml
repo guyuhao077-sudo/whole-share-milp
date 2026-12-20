@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-zero-dep-greedy:
+    name: Zero-Dep Greedy (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install zero-dep package + pytest
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Verify SciPy is absent (pure stdlib runtime check)
+        run: |
+          python -c "import whole_share_milp as w; assert not w.HAS_SCIPY_MILP"
+      - name: Run zero-dep pytest suite
+        run: pytest -v
+      - name: Run live CLI demo (zero-dep fallback)
+        run: whole-share-milp demo --budget 25000
+
+  test-full-milp:
+    name: Full SciPy HiGHS MILP (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install full [milp,dev] package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[all]"
+      - name: Verify SciPy HiGHS MILP is active
+        run: |
+          python -c "import whole_share_milp as w; assert w.HAS_SCIPY_MILP"
+      - name: Run full pytest suite (MILP + Greedy + Fallback)
+        run: pytest -v
+      - name: Run live CLI demo (SciPy HiGHS MILP)
+        run: whole-share-milp demo --budget 25000

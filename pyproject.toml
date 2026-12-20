@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whole-share-milp"
+version = "0.1.0"
+description = "Whole-share integer portfolio optimizer (SciPy HiGHS MILP + zero-dep Greedy TE-min) eliminating small-account cash drag with halted-symbol frozen_weight safety"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "Gu Yuhao" },
+]
+keywords = [
+  "quant",
+  "portfolio-optimization",
+  "milp",
+  "integer-programming",
+  "scipy",
+  "rebalancing",
+  "finance",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+milp = [
+  "scipy>=1.9",
+  "numpy>=1.21",
+]
+dev = [
+  "pytest>=7.0",
+]
+all = [
+  "scipy>=1.9",
+  "numpy>=1.21",
+  "pytest>=7.0",
+]
+
+[project.scripts]
+whole-share-milp = "whole_share_milp.cli:main"
+
+[project.urls]
+Homepage = "https://guyuhao077-sudo.github.io/16-portfolio-optimizer/portfolio_optimizer.html"
+Repository = "https://github.com/guyuhao077-sudo/whole-share-milp"
+Issues = "https://github.com/guyuhao077-sudo/whole-share-milp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
